@@ -1,0 +1,34 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "بص يا بطل! الكود بتاعك شكله جميل وف"
+          },
+          {
+            "text": "كرته ممتازة عشان نجمع الأرقام، بس فيه غلطة صغيرة خالص قد كدة 🤏\n\nالغلط فين\nفي السطر التالت، عند جملة اللوب (التكرار):\n```python\nfor n in numbers\n```\n\nليه ده غلط\nالكمبيوتر بيفهم اللغة بحرفية شديدة. لما بنعمل لوب بـ `for` في بايثون، الكمبيوتر بيستنى علامة معينة في آخر السطر عشان يعرف إننا خلصنا كتابة الشرط وهنبدأ الشغل اللي جوه اللوب. من غير العلامة دي، الكمبيوتر بيتلخبط ويطلعلك رسالة خطأ (SyntaxError).\n\nتلميح صغير\nافتكر إيه العلامة اللي دايمًا بنحطها في آخر السطر لما بنعرف حاجة جديدة زي `for` أو `if` في بايثون.. شكلها عامل زي النقطتين فوق بعض (:).\n\nجرّب كده\nحط العلامة دي في آخر السطر التالت، وجرّب شغّل الكود تاني وابعتلي اللي يطلع معاك! 🚀",
+            "thoughtSignature": "EqQBCqEBAVjVB3sfv0e4j1/pttXwI66BIKtX2iyStWXgBbeW3+lA+6Rv6ifZatZ4K3rp3x+YIusR75XyhYOuqU5RHxsyH2PsG24Z3FUovDjlXUYee2wK0p351RDMJmIwxH3WvwtyLtEoN+5elmKIn6uaibCX2WDf6uxkuL/nZD3UNerk9OvyGk5JdjybHXZz/5Hi7DIIQXvVXI1kShhnWHdJDCLI3jY="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 1127,
+    "candidatesTokenCount": 247,
+    "totalTokenCount": 1374,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1127
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "M74ua5DcHYvZm9cPo7ae4QY"
+}

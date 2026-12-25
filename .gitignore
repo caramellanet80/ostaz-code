@@ -6,3 +6,6 @@ __pycache__/
 test/
 deploy_hf.sh
 *.pyc
+.gh_token
+.model
+.webhook_secret

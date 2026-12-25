@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from typing import Sequence
 
 import httpx
@@ -103,22 +104,48 @@ async def _call_gemini(
         "generationConfig": generation_config,
     }
 
-    url = GEMINI_URL.format(model=settings.gemini_model)
+    models = [settings.gemini_model]
+    fallback = (os.getenv("GEMINI_FALLBACK_MODEL") or "gemini-3.5-flash-lite").strip()
+    if fallback and fallback != settings.gemini_model:
+        models.append(fallback)
+
     headers = {
         "x-goog-api-key": settings.gemini_api_key,
         "Content-Type": "application/json",
     }
 
-    try:
-        data = await _post(url, headers, payload, settings)
-    except ProviderError as exc:
-        # لو الموديل مش بيدعم إعداد التفكير، بنشيله ونجرب تاني مرة واحدة
-        if exc.upstream_status == 400 and "thinkingConfig" in payload["generationConfig"]:
-            logger.warning("retrying without thinkingConfig: %s", exc.detail)
-            payload["generationConfig"].pop("thinkingConfig", None)
+    data: dict | None = None
+    last_exc: ProviderError | None = None
+    for model in models:
+        url = GEMINI_URL.format(model=model)
+        try:
             data = await _post(url, headers, payload, settings)
-        else:
+            last_exc = None
+            break
+        except ProviderError as exc:
+            # لو الموديل مش بيدعم إعداد التفكير، بنشيله ونجرب تاني مرة واحدة
+            if exc.upstream_status == 400 and "thinkingConfig" in payload["generationConfig"]:
+                logger.warning("retrying without thinkingConfig: %s", exc.detail)
+                payload["generationConfig"].pop("thinkingConfig", None)
+                try:
+                    data = await _post(url, headers, payload, settings)
+                    last_exc = None
+                    break
+                except ProviderError as exc2:
+                    exc = exc2
+            # زحمة/كوتا/تايم أوت أو الموديل مش موجود؟ جرّب الموديل البديل
+            if (
+                exc.upstream_status in {404, 429, 500, 502, 503, 504}
+                or exc.status_code in {429, 504}
+            ) and model != models[-1]:
+                logger.warning(
+                    "model %s failed (%s) — trying fallback", model, str(exc.detail)[:200]
+                )
+                last_exc = exc
+                continue
             raise
+    if data is None:
+        raise last_exc or ProviderError(MSG_GENERIC, status_code=502)
 
     feedback = data.get("promptFeedback") or {}
     if feedback.get("blockReason"):

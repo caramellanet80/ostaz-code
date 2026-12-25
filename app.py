@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 import uuid
@@ -197,11 +198,16 @@ async def telegram_webhook(request: Request) -> JSONResponse:
         update = await request.json()
     except Exception:  # noqa: BLE001
         return JSONResponse({"ok": True})
+    # بنرد 200 على طول وبنشتغل في الخلفية، عشان تيليجرام ميعملش retry لو الموديل اتأخر
+    asyncio.create_task(_process_update(update))
+    return JSONResponse({"ok": True})
+
+
+async def _process_update(update: dict) -> None:
     try:
         await tg.handle_update(settings, tutor, store, update)
     except Exception:  # noqa: BLE001
         logger.exception("telegram update failed")
-    return JSONResponse({"ok": True})
 
 
 # Gradio بيحتاج تطبيق Gradio جوّه الـSpace؛ بنحط شاشة بسيطة على /ui

@@ -1,0 +1,8 @@
+.hf_token
+.gemini_key
+.tg_token
+.cf_token
+__pycache__/
+test/
+deploy_hf.sh
+*.pyc

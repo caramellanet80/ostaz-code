@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f6feb" />
+  <title>أستاذ كود — مدرّس برمجة للأطفال</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🐣</div>
+        <div class="brand-text">
+          <h1>أستاذ كود</h1>
+          <p>مدرّس برمجة بسيط للأطفال</p>
+        </div>
+      </div>
+      <button id="new-session" class="btn ghost" type="button">جلسة جديدة</button>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <main id="chat" class="chat" aria-live="polite">
+      <section class="welcome">
+        <h2>أهلًا يا بطل 👋</h2>
+        <p>ابعتلي الكود اللي كتبته، أو صورة من الشاشة أو من المسألة، وأنا أقولك:</p>
+        <ul>
+          <li>الغلط فين وليه</li>
+          <li>الفكرة ببساطة</li>
+          <li>الحل خطوة خطوة</li>
+        </ul>
+        <p class="hint-line">عندك فصل كامل وعايزه مشروح؟ ابعت صورة من صفحته أو انسخ نصه، ودوس «اشرح الفصل بالتفصيل».</p>
+        <p class="hint-line">جرّب الأول بنفسك، وأنا هساعدك توصل للحل.</p>
+      </section>
+    </main>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <div id="image-preview" class="image-preview" hidden>
+        <img id="image-thumb" alt="معاينة الصورة" />
+        <button id="remove-image" class="btn tiny ghost" type="button" aria-label="امسح الصورة">✕ امسح الصورة</button>
+      </div>
+
+      <label class="code-label" for="code">الكود بتاعك</label>
+      <textarea id="code" name="code" rows="5" dir="ltr" spellcheck="false"
+        placeholder="اكتب الكود هنا...&#10;مثال:&#10;print(&quot;مرحبا&quot;)"></textarea>
+
+      <div class="actions">
+        <label class="btn ghost file-btn" for="image-input">
+          📷 صورة من المسألة
+          <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+        </label>
+        <button id="send" class="btn primary" type="submit">اشرحلي</button>
+        <button id="ask-solution" class="btn secondary" type="button" hidden>عايز الحل الكامل</button>
+        <button id="ask-lesson" class="btn secondary" type="button">اشرح الفصل بالتفصيل</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </form>
+
+    <footer class="footer">
+      البوت ده للتعليم بس: بيساعدك تفهم كودك وتصلّحه بنفسك. مش بيدخل على أي منصة تعليمية ومش بيحل فصول أو امتحانات تلقائي.
+    </footer>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

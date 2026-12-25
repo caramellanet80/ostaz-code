@@ -273,9 +273,13 @@ def public_base_url() -> str:
     explicit = (os.getenv("PUBLIC_URL") or "").strip().rstrip("/")
     if explicit:
         return explicit
-    host = (os.getenv("SPACE_HOST") or "").strip()
-    if host:
-        return f"https://{host}"
+    external = (os.getenv("RENDER_EXTERNAL_URL") or "").strip().rstrip("/")
+    if external:
+        return external
+    for var in ("SPACE_HOST", "RENDER_EXTERNAL_HOSTNAME"):
+        host = (os.getenv(var) or "").strip()
+        if host:
+            return f"https://{host}"
     return ""
 
 
